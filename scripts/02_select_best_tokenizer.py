@@ -42,7 +42,7 @@ if __name__ == "__main__":
         best_losses.append(np.min(losses))
         best_runs.append(run_id_list[losses.index(best_losses[i])])
         print(f"\tFinal loss (n={len(run_id_list)}): {losses}")
-        print(f"\tMean ± SD: {np.mean(losses):.8f} ± {np.std(losses):.8f}")
+        print(f"\tMean ± SD: {np.mean(losses):.8f} ± {np.std(losses, ddof=1):.8f}")  # uses sample SD
         print(f"\tBest run: run{best_runs[i]}")
         print(f"\tBest training loss: {best_losses[i]}")
 
