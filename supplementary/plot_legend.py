@@ -37,7 +37,7 @@ if __name__ == "__main__":
         Line2D(
             [0], [0], color="k",
             linewidth=2, linestyle="--",
-            label="Random",
+            label="Majority class",
         )
     ]
 

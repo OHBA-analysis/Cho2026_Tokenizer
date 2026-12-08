@@ -330,6 +330,54 @@ def get_event_trials_and_labels(fif_files, sequence_length):
     return trials, trial_labels
 
 
+def get_majority_class_rate(
+    session_ids,
+    labels,
+    test_session=None,
+    test_subject=None,
+):
+    """Computes the majority-class rate (chance level for accuracy).
+
+    The majority class is the most frequent class in the training sessions.
+    Its rate is the share of test trials belonging to that class, averaged
+    over test sessions (matching the session-wise decoding accuracies).
+    This is the expected accuracy of always predicting the majority class.
+
+    Parameters
+    ----------
+    session_ids : list of str
+        Session IDs.
+    labels : list of np.ndarray
+        Task labels for each session.
+    test_session : str, optional
+        Run ID used as the test set (e.g., "run06").
+    test_subject : str, optional
+        Subject ID used as the test set (e.g., "sub19").
+
+    Returns
+    -------
+    majority_class : str
+        Most frequent class in the training sessions.
+    rate : float
+        Mean share of the majority class over the test sessions.
+    """
+    if test_session is None and test_subject is None:
+        raise ValueError("Either test_session or test_subject must be provided.")
+
+    train_labels, test_labels = [], []
+    for session_id, label in zip(session_ids, labels):
+        subject_id, run_id = session_id.split("_")[:2]
+        if (run_id == test_session) or (subject_id == test_subject):
+            test_labels.append(label)
+        else:
+            train_labels.append(label)
+
+    classes, counts = np.unique(np.concatenate(train_labels), return_counts=True)
+    majority_class = classes[np.argmax(counts)]
+    rate = np.mean([np.mean(label == majority_class) for label in test_labels])
+    return majority_class, float(rate)
+
+
 def get_session_features(generator, trials, subject_id, batch_size):
     """Extracts features from trials within a single session 
        using a trained generator model.

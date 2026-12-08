@@ -1346,6 +1346,7 @@ def plot_decoding_bars(
     filename,
     model_names=None,
     ylim=None,
+    chance=0.25,
     fontsize=14,
 ):
     """Plots bar plots for model-specific decoding accuracy.
@@ -1369,6 +1370,8 @@ def plot_decoding_bars(
     ylim : list of float, optional
         Y-axis limits for the plot. Default is None, which lets matplotlib
         choose the limits automatically.
+    chance : float, optional
+        Height of the dashed chance-level line. Default is 0.25.
     fontsize : int, optional
         Font size for the plot. Default is 14.
     """
@@ -1403,7 +1406,7 @@ def plot_decoding_bars(
         ax=ax,
     )
     ax.hlines(
-        y=0.25, xmin=ax.get_xlim()[0], xmax=ax.get_xlim()[1],
+        y=chance, xmin=ax.get_xlim()[0], xmax=ax.get_xlim()[1],
         lw=2, ls="--", color="k",
     )
 

@@ -331,17 +331,36 @@ if __name__ == "__main__":
         df_acc_zs_ns = dict_to_df(acc_zs_ns)
         df_acc_ft_ns = dict_to_df(acc_ft_ns)
 
+        # Compute chance level
+        # The classes are imbalanced (about half of the trials are button presses),
+        # so chance for accuracy is the majority-class rate, i.e., the accuracy of
+        # always predicting the most frequent class in the training data.
+        data_files = sorted(glob(f"{PROJ_DIR}/sub*_run*/sflip_parc-raw.fif"))
+        session_ids = [file.split("/")[-2] for file in data_files]
+        _, labels = ud.get_event_trials_and_labels(
+            data_files, sequence_length=sequence_length
+        )
+        chance = {}
+        for key, split in zip(
+            ["ws", "ns"], [{"test_session": "run06"}, {"test_subject": "sub19"}]
+        ):
+            majority_class, chance[key] = ud.get_majority_class_rate(
+                session_ids, labels, **split
+            )
+            print(f"Chance level ({key}): {chance[key]:.4f} (majority class: {majority_class})")
+
         # Visualize bar plots for decoding accuracies
         dfs = [df_acc_base_ws, df_acc_base_ns]
         filenames = ["acc_base_ws.png", "acc_base_ns.png"]
 
-        for df, filename in zip(dfs, filenames):
+        for df, filename, key in zip(dfs, filenames, ["ws", "ns"]):
             up.plot_decoding_bars(
                 df,
                 mode="Baseline",
                 palette={"baseline": "#787878FF"},
                 filename=os.path.join(PLOT_DIR, filename),
                 ylim=[0.0, 0.8],
+                chance=chance[key],
             )
 
         dfs = [df_acc_zs_ws, df_acc_ft_ws, df_acc_zs_ns, df_acc_ft_ns]
@@ -349,14 +368,16 @@ if __name__ == "__main__":
         filenames = [
             "acc_zs_ws.png", "acc_ft_ws.png", "acc_zs_ns.png", "acc_ft_ns.png"
         ]
+        keys = ["ws", "ws", "ns", "ns"]
 
-        for df, mode, filename in zip(dfs, modes, filenames):
+        for df, mode, filename, key in zip(dfs, modes, filenames, keys):
             up.plot_decoding_bars(
                 df,
                 mode=mode,
                 palette=color_palette_1,
                 filename=os.path.join(PLOT_DIR, filename),
                 ylim=[0.0, 0.8],
+                chance=chance[key],
             )
 
         # ---------- Statistical Testing ---------- #
