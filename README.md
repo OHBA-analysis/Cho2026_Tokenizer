@@ -30,6 +30,8 @@ tensorflow==2.11.0
 tensorflow-probability==0.19.0
 osl-dynamics==2.1.8
 osl-foundation==0.0.1
+scipy==1.10.1
+R==4.4.3
 ```
 
 Once these steps are complete, you can clone or download this repository to your preferred directory, and you're ready to begin!
