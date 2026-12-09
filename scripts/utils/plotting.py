@@ -362,7 +362,7 @@ def plot_token_prediction_loss(
     ax.spines[["bottom", "left"]].set_linewidth(1.5)
     if ylim is not None:
         ax.set_ylim(ylim)
-    ax.set_xlabel("Tokenizer", fontsize=fontsize)
+    ax.set_xlabel("Tokeniser", fontsize=fontsize)
     if metric == "pve":
         ax.set_ylabel("Percentage of Variance Explained (%)", fontsize=fontsize)
     else:
