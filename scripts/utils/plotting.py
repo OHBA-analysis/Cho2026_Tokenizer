@@ -1357,7 +1357,7 @@ def plot_decoding_bars(
         DataFrame containing decoding accuracy data with columns
         "Model" and "Accuracy".
     mode : str
-        Mode of decoding (e.g., "Zero-Shot" or "Fine-Tuned").
+        Mode of decoding (e.g., "Linear Probing" or "Fine-Tuning").
         Will be used as x-axis label.
     palette : dict
         Color palette for different models.

@@ -1,7 +1,7 @@
 """Script for Wakeman-Henson task decoding.
 
 Usage: 15_wh_decoding.py baseline
-       15_wh_decoding.py <zero_shot|fine_tune|visualize> <gt_run_id>
+       15_wh_decoding.py <linear_probing|fine_tune|visualize> <gt_run_id>
 """
 
 # Import packages
@@ -42,10 +42,10 @@ if __name__ == "__main__":
         )
 
     ft_mode = argv[1]
-    if ft_mode not in ["baseline", "zero_shot", "fine_tune", "visualize"]:
+    if ft_mode not in ["baseline", "linear_probing", "fine_tune", "visualize"]:
         raise ValueError(
             "Fine tuning mode must be either 'baseline', " +
-            "'zero_shot', 'fine_tune', or 'visualize'."
+            "'linear_probing', 'fine_tune', or 'visualize'."
         )
     if ft_mode == "baseline":
         if len(argv) != 2:
@@ -168,7 +168,7 @@ if __name__ == "__main__":
                     print(f"\tTotal number of sessions: {n_total_sessions}")
 
                     # Load models
-                    if ft_mode == "zero_shot":
+                    if ft_mode == "linear_probing":
                         model_path = f"{MODEL_DIR}/{name}/{gt_run_id}"
                         decoding_model = create_model(f"{model_path}/config.yml")
 
@@ -245,7 +245,7 @@ if __name__ == "__main__":
                     ud.save(decoding_accuracy_ns, decoding_ns_save_path)
 
                     # Remove the temporary feature TFRecords once the accuracies are saved
-                    if ft_mode == "zero_shot":
+                    if ft_mode == "linear_probing":
                         for task_type in ["within_subject", "new_subject"]:
                             shutil.rmtree(f"{model_path}/{task_type}/tfrecords", ignore_errors=True)
                     # NOTE: They take ~96 GB per task type and model and are only used to
@@ -261,7 +261,7 @@ if __name__ == "__main__":
 
         # Plot model training history
         # (i.e., training/validation loss and top 1 accuracy curves)
-        for mode in ["baseline", "zero_shot", "fine_tune"]:
+        for mode in ["baseline", "linear_probing", "fine_tune"]:
             for task_type in ["within_subject", "new_subject"]:
                 model_dir = f"{BASE_DIR}/models/decoding_models/{mode}"
                 save_dir = f"{BASE_DIR}/plots/decoding_models/{mode}"
@@ -302,8 +302,8 @@ if __name__ == "__main__":
         }
 
         # Load decoding accuracies
-        acc_base_ws, acc_zs_ws, acc_zs_se_ws, acc_ft_ws = {}, {}, {}, {}  # for within subject decoding
-        acc_base_ns, acc_zs_ns, acc_zs_se_ns, acc_ft_ns = {}, {}, {}, {}  # for new subject decoding
+        acc_base_ws, acc_lp_ws, acc_ft_ws = {}, {}, {}  # for within subject decoding
+        acc_base_ns, acc_lp_ns, acc_ft_ns = {}, {}, {}  # for new subject decoding
 
         save_dir = f"{BASE_DIR}/data/wh_decoding"
 
@@ -314,21 +314,21 @@ if __name__ == "__main__":
             ws_path = f"{save_dir}/{{0}}/run{gt_run_id}/decoding_accuracies_ws_{{1}}.pkl"
             ns_path = f"{save_dir}/{{0}}/run{gt_run_id}/decoding_accuracies_ns_{{1}}.pkl"
 
-            acc_zs_ws[name] = ud.load(ws_path.format("zero_shot", name))
+            acc_lp_ws[name] = ud.load(ws_path.format("linear_probing", name))
             acc_ft_ws[name] = ud.load(ws_path.format("fine_tune", name))
 
-            acc_zs_ns[name] = ud.load(ns_path.format("zero_shot", name))
+            acc_lp_ns[name] = ud.load(ns_path.format("linear_probing", name))
             acc_ft_ns[name] = ud.load(ns_path.format("fine_tune", name))
 
         # Build dataframe
         dict_to_df = lambda d: pd.DataFrame.from_dict(d).melt(var_name="Model", value_name="Accuracy")
 
         df_acc_base_ws = dict_to_df(acc_base_ws)
-        df_acc_zs_ws = dict_to_df(acc_zs_ws)
+        df_acc_lp_ws = dict_to_df(acc_lp_ws)
         df_acc_ft_ws = dict_to_df(acc_ft_ws)
 
         df_acc_base_ns = dict_to_df(acc_base_ns)
-        df_acc_zs_ns = dict_to_df(acc_zs_ns)
+        df_acc_lp_ns = dict_to_df(acc_lp_ns)
         df_acc_ft_ns = dict_to_df(acc_ft_ns)
 
         # Compute chance level
@@ -363,10 +363,10 @@ if __name__ == "__main__":
                 chance=chance[key],
             )
 
-        dfs = [df_acc_zs_ws, df_acc_ft_ws, df_acc_zs_ns, df_acc_ft_ns]
-        modes = ["Zero-Shot", "Fine-Tuned"] * 2
+        dfs = [df_acc_lp_ws, df_acc_ft_ws, df_acc_lp_ns, df_acc_ft_ns]
+        modes = ["Linear Probing", "Fine-Tuning"] * 2
         filenames = [
-            "acc_zs_ws.png", "acc_ft_ws.png", "acc_zs_ns.png", "acc_ft_ns.png"
+            "acc_lp_ws.png", "acc_ft_ws.png", "acc_lp_ns.png", "acc_ft_ns.png"
         ]
         keys = ["ws", "ws", "ns", "ns"]
 
@@ -391,9 +391,9 @@ if __name__ == "__main__":
 
         # Perform statistical tests
         for name, df in zip(
-            ["Within-Subject Zero-Shot", "New Subject Zero-Shot",
-             "Within-Subject Fine-Tuned", "New Subject Fine-Tuned"],
-            [df_acc_zs_ws, df_acc_zs_ns,
+            ["Within-Subject Linear Probing", "New Subject Linear Probing",
+             "Within-Subject Fine-Tuning", "New Subject Fine-Tuning"],
+            [df_acc_lp_ws, df_acc_lp_ns,
              df_acc_ft_ws, df_acc_ft_ns],
         ):
             # Reorder metrics by performance

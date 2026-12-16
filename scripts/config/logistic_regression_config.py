@@ -25,10 +25,9 @@ class LogisticRegressionModelConfig(BaseModelConfig):
         self._validate_model_parameters()
 
     def _validate_model_parameters(self) -> None:
-        assert (
-            self.feature_type in ["baseline", "zero_shot", "fine_tune"],
-            "feature_type must be either 'baseline', 'zero_shot', or 'fine_tune'"
-        )
+        assert self.feature_type in [
+            "baseline", "linear_probing", "fine_tune"
+        ], "feature_type must be either 'baseline', 'linear_probing', or 'fine_tune'"
         assert self.model_dim is not None, "model_dim must be set"
         assert (
             self.latent_sequence_length is not None

@@ -133,7 +133,7 @@ class LogisticRegression(BaseModel):
                 data, shape=[-1, config.sequence_length * config.n_channels]
             )
             # x.shape = (batch_size, n_samples * n_channels)
-        if config.feature_type in ["zero_shot", "fine_tune"]:
+        if config.feature_type in ["linear_probing", "fine_tune"]:
             x = tf.reshape(
                 data, shape=[-1, config.n_channels * config.model_dim]
             )
@@ -146,7 +146,7 @@ class LogisticRegression(BaseModel):
         # ---------- Inputs ---------- #
         if config.feature_type == "baseline":
             input_shape = (config.sequence_length, config.n_channels)
-        elif config.feature_type in ["zero_shot", "fine_tune"]:
+        elif config.feature_type in ["linear_probing", "fine_tune"]:
             input_shape = (
                 config.latent_sequence_length, config.n_channels, config.model_dim
             )

@@ -36,7 +36,7 @@ if __name__ == "__main__":
     if ft_mode not in ["subject_emb", "within_subject", "new_subject"]:
         raise ValueError("Fine tuning mode must be either 'subject_emb', 'within_subject' or 'new_subject'.")
     # NOTE: Three different fine-tuning modes are supported:
-    #       1) 'subject_emb': learn subject embeddings for the dataset to be used during zero-shot learning and fine-tuning
+    #       1) 'subject_emb': learn subject embeddings for the dataset to be used during fine-tuning
     #       2) 'within_subject': fine-tune on first 5 sessions of each subject, validate on 6th session
     #       3) 'new_subject': fine-tune on all sessions of subjects 1-18, validate on subject 19
 

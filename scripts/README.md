@@ -31,7 +31,7 @@ For learnable tokenizers, we trained each model 10 times and selected the best-p
 | `06_generate_data.py`         | Generates and saves synthetic MEG data using pre-trained MEG-GPT models.                  |
 | `07_train_hmm.py`             | Trains univariate TDE-HMM models on MEG time series of selected channels.                 |
 | `13_wh_tokenize_data.py`      | Tokenizes the Wakeman-Henson dataset for downstream decoding analyses.                    |
-| `14_wh_fine_tune.py`          | Performs end-to-end fine-tuning of MEG-GPT on the Wakeman-Henson dataset.                 |
+| `14_wh_finetune.py`           | Performs fine-tuning of MEG-GPT on the Wakeman-Henson dataset.                            |
 
 **NOTE:** For the μ-transform tokenizer, we used four variants, differing in the predefined vocabulary size:
 * `mu_transform` (256 tokens)
@@ -57,7 +57,7 @@ For the data analysis, we have nine scripts that produce the main results report
 | `11_dynamic_spectral.py`               | Computes and visualizes dynamic spectral features of real and generated MEG data.                                    | 8       |
 | `11-1_dynamic_spectral_lmm.r`          | Fits linear mixed-effects model and performs statistical comparisons of dynamic spectral features across tokenizers. | 8       |
 | `12_subject_fingerprinting.py`         | Performs subject fingerprintng analysis and quantifies inter-subject similarity for different tokenizers.            | 9       |
-| `15_wh_decoding.py`                    | Performs downstream task classification analysis.                                                                    | 10      |
+| `15_wh_decoding.py`                    | Performs downstream task classification analysis (baseline, linear probing, and fine-tuning).                        | 10      |
 
 ### 🙋‍♂️ FAQ: What about the `utils` subdirectory?
 The `utils` subdirectory contains essential functions required to run the scripts summarized above. Each script in `utils` includes multiple 
