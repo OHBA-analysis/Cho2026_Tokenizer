@@ -40,7 +40,7 @@ if __name__ == "__main__":
 
     # ---------- Directories ---------- #
     BASE_DIR = "/well/woolrich/users/olt015/Cho2026_Tokenizer"
-    DATA_DIR = "/well/win-camcan/shared/spring23/src"
+    DATA_DIR = "/well/woolrich/projects/camcan/shared/spring23/src"
     
     model_dir = os.path.join(BASE_DIR, "models/tokenizer")
     plot_dir = os.path.join(BASE_DIR, "plots/tokenizer")

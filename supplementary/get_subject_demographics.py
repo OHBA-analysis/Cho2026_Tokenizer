@@ -13,7 +13,7 @@ if __name__ == "__main__":
     # ---------- Settings ---------- #
     # Set directory paths
     BASE_DIR = "/well/woolrich/users/olt015/Cho2026_Tokenizer"
-    PROJ_DIR = "/well/win-camcan/shared"
+    PROJ_DIR = "/well/woolrich/projects/camcan/shared"
     
     data_dir = os.path.join(PROJ_DIR, "spring23/src")
     meta_dir = os.path.join(PROJ_DIR, "participants.tsv")

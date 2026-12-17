@@ -32,7 +32,7 @@ if __name__ == "__main__":
     tk_seq_len = 200  # sequence length for learnable tokenizers
 
     # ---------- Directories ---------- #
-    data_dir = "/well/win-camcan/shared/spring23/src"
+    data_dir = "/well/woolrich/projects/camcan/shared/spring23/src"
     tokenizer_dir = f"models/tokenizer/{model_type}/{run_id}"
     tokenized_data_dir = f"tokenized_data/{model_type}/{run_id}"
     tokenized_data_tf_dir = f"tokenized_data_tfrecords/{model_type}/{run_id}"

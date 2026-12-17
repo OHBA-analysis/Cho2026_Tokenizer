@@ -23,7 +23,7 @@ if __name__ == "__main__":
     print(f"[INFO] Model type: {model_type}, Run ID: {run_id}")
 
     # ---------- Directories ---------- #
-    data_dir = "/well/win-camcan/shared/spring23/src"
+    data_dir = "/well/woolrich/projects/camcan/shared/spring23/src"
     plot_dir = f"plots/tokenizer/{model_type}/{run_id}"
     tokenizer_dir = f"models/tokenizer/{model_type}/{run_id}"
     os.makedirs(plot_dir, exist_ok=True)

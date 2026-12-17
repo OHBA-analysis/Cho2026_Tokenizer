@@ -48,7 +48,7 @@ if __name__ == "__main__":
     BASE_DIR = "/well/woolrich/users/olt015/Cho2026_Tokenizer"
     MODEL_DIR = os.path.join(BASE_DIR, "models/generator")
 
-    data_dir = "/well/win-camcan/shared/spring23/src"
+    data_dir = "/well/woolrich/projects/camcan/shared/spring23/src"
     generator_dir = os.path.join(MODEL_DIR, f"{model_type}/{run_id}")
     save_dir = os.path.join(BASE_DIR, "data")
     os.makedirs(save_dir, exist_ok=True)
